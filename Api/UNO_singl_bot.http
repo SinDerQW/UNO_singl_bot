@@ -1,0 +1,6 @@
+@UNO_singl_bot_HostAddress = http://localhost:5144
+
+GET {{UNO_singl_bot_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
