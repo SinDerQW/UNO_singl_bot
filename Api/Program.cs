@@ -5,12 +5,13 @@ var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("MiniAppCors", policy =>
-    {
-        policy.WithOrigins(allowedOrigins)
-              .AllowAnyHeader()
-              .AllowAnyMethod();
-    });
+        policy.WithOrigins("https://sinderqw.github.io")
+              .AllowAnyMethod()
+              .WithHeaders("Content-Type", "X-Telegram-Init-Data"));
 });
+
+// ...
+
 
 builder.Services.AddSingleton<TelegramInitDataValidator>();
 
@@ -21,6 +22,13 @@ app.UseCors("MiniAppCors");
 // Middleware для /api/* (кроме /health)
 app.Use(async (context, next) =>
 {
+
+
+    if (HttpMethods.IsOptions(context.Request.Method))
+    {
+        await next();
+        return;
+    }
     if (!context.Request.Path.StartsWithSegments("/api") ||
         context.Request.Path.StartsWithSegments("/api/health"))
     {
