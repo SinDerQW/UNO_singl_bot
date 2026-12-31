@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\VANSHOT\\source\\repos\\SinDerQW\\UNO_singl_bot\\UNO_singl_bot.csproj": {}
+    "C:\\Users\\VANSHOT\\source\\repos\\SinDerQW\\UNO_singl_bot\\Api\\UNO_singl_bot.csproj": {}
   },
   "projects": {
-    "C:\\Users\\VANSHOT\\source\\repos\\SinDerQW\\UNO_singl_bot\\UNO_singl_bot.csproj": {
+    "C:\\Users\\VANSHOT\\source\\repos\\SinDerQW\\UNO_singl_bot\\Api\\UNO_singl_bot.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\VANSHOT\\source\\repos\\SinDerQW\\UNO_singl_bot\\UNO_singl_bot.csproj",
+        "projectUniqueName": "C:\\Users\\VANSHOT\\source\\repos\\SinDerQW\\UNO_singl_bot\\Api\\UNO_singl_bot.csproj",
         "projectName": "UNO_singl_bot",
-        "projectPath": "C:\\Users\\VANSHOT\\source\\repos\\SinDerQW\\UNO_singl_bot\\UNO_singl_bot.csproj",
+        "projectPath": "C:\\Users\\VANSHOT\\source\\repos\\SinDerQW\\UNO_singl_bot\\Api\\UNO_singl_bot.csproj",
         "packagesPath": "C:\\Users\\VANSHOT\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\VANSHOT\\source\\repos\\SinDerQW\\UNO_singl_bot\\obj\\",
+        "outputPath": "C:\\Users\\VANSHOT\\source\\repos\\SinDerQW\\UNO_singl_bot\\Api\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

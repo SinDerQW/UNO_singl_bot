@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "rm8XB9jveZE=",
+  "dgSpecHash": "5vC9YlgnhYM=",
   "success": true,
-  "projectFilePath": "C:\\Users\\VANSHOT\\source\\repos\\SinDerQW\\UNO_singl_bot\\UNO_singl_bot.csproj",
+  "projectFilePath": "C:\\Users\\VANSHOT\\source\\repos\\SinDerQW\\UNO_singl_bot\\Api\\UNO_singl_bot.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\VANSHOT\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.12\\microsoft.aspnetcore.openapi.10.0.12.nupkg.sha512",
     "C:\\Users\\VANSHOT\\.nuget\\packages\\microsoft.openapi\\2.12.0\\microsoft.openapi.2.12.0.nupkg.sha512"
