@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UNO_singl_bot")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+66ff98d894f2237d83535a5eeb3937f04b5195a6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f44c36b674b251887051e553c5e8698187b1640d")]
 [assembly: System.Reflection.AssemblyProductAttribute("UNO_singl_bot")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UNO_singl_bot")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
