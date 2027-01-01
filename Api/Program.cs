@@ -10,7 +10,7 @@ builder.Services.AddCors(options =>
               .WithHeaders("Content-Type", "X-Telegram-Init-Data"));
 });
 
-// ...
+
 
 
 builder.Services.AddSingleton<TelegramInitDataValidator>();

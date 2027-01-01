@@ -66,23 +66,49 @@
     </table>
 
 
-<section id="auth-output-section" style="margin-top: 24px; padding: 12px; border: 1px solid #444; border-radius: 8px; font-family: monospace;">
-    <div style="font-weight: 700; margin-bottom: 8px;">Auth result</div>
-    <pre id="auth-output" style="margin: 0; white-space: pre-wrap; word-break: break-word;">Загрузка...</pre>
+<section id="debug-output-section" style="margin-top: 24px; padding: 12px; border: 1px solid #444; border-radius: 8px; font-family: monospace;">
+    <div style="font-weight: 700; margin-bottom: 8px;">API diagnostics</div>
+    <pre id="debug-output" style="margin: 0; white-space: pre-wrap; word-break: break-word;">Загрузка...</pre>
   </section>
 
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script>
-    const API_BASE_URL = "https://6xqk5zsz-5144.euw.devtunnels.ms";
-    const initData = window.Telegram?.WebApp?.initData || "";
+    const API_BASE_URL = "https://9mgqv231-5144.euw.devtunnels.ms";
 
-    function renderAuthOutput(text, isError = false) {
-      const el = document.getElementById("auth-output");
+    function renderDebugOutput(payload, isError = false) {
+      const el = document.getElementById("debug-output");
       if (!el) return;
-      el.textContent = text;
+      el.textContent = typeof payload === "string" ? payload : JSON.stringify(payload, null, 2);
       el.style.color = isError ? "#ff6b6b" : "#9ae6b4";
     }
 
+    function getInitData() {
+      const tg = window.Telegram?.WebApp;
+      tg?.ready();
+      return tg?.initData || "";
+    }
+
+    async function checkHealth() {
+      const res = await fetch(`${API_BASE_URL}/api/health`, {
+        method: "GET"
+      });
+      const text = await res.text();
+      if (!res.ok) {
+        throw new Error(`Health HTTP ${res.status}: ${text}`);
+      }
+      try {
+        return JSON.parse(text);
+      } catch {
+        return text;
+      }
+    }
+
     async function verifyAuth() {
+      const initData = getInitData();
+      if (!initData) {
+        throw new Error("initData пустой: открой Mini App внутри Telegram");
+      }
+
       const res = await fetch(`${API_BASE_URL}/api/auth/verify`, {
         method: "POST",
         headers: {
@@ -90,23 +116,45 @@
         }
       });
 
+      const text = await res.text();
       if (!res.ok) {
-        const text = await res.text();
-        throw new Error(`HTTP ${res.status}: ${text}`);
+        throw new Error(`Auth HTTP ${res.status}: ${text}`);
       }
 
-      return await res.json();
+      try {
+        return JSON.parse(text);
+      } catch {
+        return text;
+      }
     }
 
     (async () => {
+      const report = {
+        apiBaseUrl: API_BASE_URL,
+        hasInitData: Boolean(getInitData()),
+        health: null,
+        auth: null
+      };
+
       try {
-        const result = await verifyAuth();
-        console.log("Auth result:", result);
-        renderAuthOutput(JSON.stringify(result, null, 2), false);
+        report.health = await checkHealth();
+        console.log("Health result:", report.health);
       } catch (err) {
-        console.error("Auth error:", err);
-        renderAuthOutput(String(err), true);
+        report.health = { error: String(err) };
+        console.error("Health error:", err);
       }
+
+      try {
+        report.auth = await verifyAuth();
+        console.log("Auth result:", report.auth);
+      } catch (err) {
+        report.auth = { error: String(err) };
+        console.error("Auth error:", err);
+      }
+
+      const hasError =
+        Boolean(report.health?.error) || Boolean(report.auth?.error);
+      renderDebugOutput(report, hasError);
     })();
   </script>
 </body>
